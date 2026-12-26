@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>一六班級幹部選舉系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&family=Oswald:wght@500;600;700&display=swap">
+  <style>
+    /* XT16Home「本壘報」設計語言：60 冷灰白底 / 30 深炭黑 / 10 球衣紅與榮譽金 */
+    :root {
+      --page: #F4F5F7;
+      --band: #E9EBEF;
+      --card: #FFFFFF;
+      --head: #18191C;
+      --on-head: #FFFFFF;
+      --ink: #2B2D33;
+      --ink-2: #686D76;
+      --rule: #DFE2E7;
+      --link: #C21D27;
+      --sun: #FFB800;
+      --sun-ink: #8A5A00;
+      --sun-soft: #FFF3D1;
+      --on-sun: #18191C;
+      --berry: #D9232E;
+      --berry-soft: #FCE6E7;
+      --btn: #D9232E;
+      --btn-hover: #B81C26;
+      --hero: #18191C;
+      --hero-ink: #FFFFFF;
+      --hero-ink-2: #B9BDC4;
+      --hero-line: rgba(255,255,255,.08);
+      --ok: #1E8449;
+      --ok-soft: #E8F8F5;
+      --ok-border: #A3E4D7;
+      --shadow: 0 6px 16px rgba(24,25,28,.08);
+      --shadow-up: 0 12px 24px rgba(24,25,28,.12);
+      --f-head: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --f-body: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, sans-serif;
+      --f-num: "Oswald", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --r: 10px;
+      --slant: skewX(-6deg);
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #0F1012;
+        --band: #16171A;
+        --card: #1C1D21;
+        --head: #FFFFFF;
+        --on-head: #18191C;
+        --ink: #E3E5E8;
+        --ink-2: #9CA1AA;
+        --rule: #2B2D33;
+        --link: #FF6B73;
+        --sun: #FFB800;
+        --sun-ink: #FFC940;
+        --sun-soft: #2E2510;
+        --on-sun: #18191C;
+        --berry: #FF4D57;
+        --berry-soft: #3A1A1D;
+        --btn: #D9232E;
+        --btn-hover: #FF4D57;
+        --hero: #0A0B0C;
+        --hero-ink: #FFFFFF;
+        --hero-ink-2: #A9ADB5;
+        --hero-line: rgba(255,255,255,.06);
+        --ok: #58D68D;
+        --ok-soft: #132A1E;
+        --ok-border: #1E5631;
+        --shadow: 0 6px 16px rgba(0,0,0,.38);
+        --shadow-up: 0 12px 24px rgba(0,0,0,.5);
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: var(--f-body);
+      background: var(--page);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.65;
+      padding: 0 0 40px 0;
+    }
+
+    /* 深炭黑英雄標題橫幅 + 斜切球衣條紋 */
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: var(--hero);
+      color: var(--hero-ink);
+      border-bottom: 6px solid var(--btn);
+      padding: 26px 16px 24px;
+      margin-bottom: 22px;
+    }
+    .hero-deco {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-deco i {
+      position: absolute;
+      top: -25%;
+      bottom: -25%;
+      transform: skewX(-20deg);
+    }
+    .hero-deco .s1 { right: 12%; width: 52px; background: var(--btn); opacity: .9; }
+    .hero-deco .s2 { right: calc(12% - 26px); width: 10px; background: var(--sun); }
+    .hero-deco .s3 { right: calc(12% + 74px); width: 20px; background: var(--hero-line); }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      position: relative;
+      z-index: 0;
+      font-family: var(--f-num);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .12em;
+      color: var(--on-sun);
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--sun);
+      border-radius: 3px;
+      transform: var(--slant);
+    }
+    .hero-inner h2 {
+      font-family: var(--f-head);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 5vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--hero-ink);
+      border: 0;
+      padding: 0;
+      text-align: left;
+      transform: var(--slant);
+      transform-origin: left bottom;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .panel {
+      background: var(--card);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      border-top: 5px solid var(--head);
+    }
+    .panel.login-panel { border-top-color: var(--btn); }
+
+    h3 {
+      font-family: var(--f-head);
+      font-weight: 900;
+      color: var(--head);
+      margin-top: 28px;
+      margin-bottom: 12px;
+      border-left: 5px solid var(--btn);
+      padding-left: 10px;
+      letter-spacing: -0.01em;
+    }
+    .form-group { margin-bottom: 16px; display: flex; flex-direction: column; }
+    label { font-weight: 700; margin-bottom: 6px; color: var(--head); font-size: 15px; }
+
+    .role-desc {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin: 0 0 8px 0;
+      line-height: 1.55;
+      background: var(--band);
+      padding: 8px 12px;
+      border-radius: 6px;
+      border-left: 3px solid var(--btn);
+    }
+    select, input[type="password"], input[type="text"] {
+      padding: 11px 12px;
+      border: 1.5px solid var(--rule);
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: var(--f-body);
+      outline: none;
+      background: var(--card);
+      color: var(--ink);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    select:focus, input:focus {
+      border-color: var(--btn);
+      box-shadow: 0 0 0 3px var(--berry-soft);
+    }
+    select:disabled {
+      background: var(--band);
+      color: var(--ink-2);
+      opacity: .65;
+    }
+
+    .pwd-wrap { display: flex; gap: 6px; align-items: stretch; }
+    .pwd-wrap input { flex: 1; min-width: 0; }
+    .btn-eye {
+      width: auto;
+      min-width: 58px;
+      margin: 0;
+      padding: 0 12px;
+      background: var(--band);
+      color: var(--ink);
+      border: 1.5px solid var(--rule);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-eye:hover { border-color: var(--head); }
+
+    /* 斜切運動感按鈕 */
+    .btn {
+      position: relative;
+      z-index: 0;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 20px;
+      background: none;
+      font-family: var(--f-body);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      border: 0;
+      cursor: pointer;
+      transition: transform .15s;
+      --b-bg: var(--btn);
+      --b-hover: var(--btn-hover);
+      --b-fg: #FFFFFF;
+      color: var(--b-fg);
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: 6px;
+      background: var(--b-bg);
+      transform: var(--slant);
+      transition: background .15s, box-shadow .15s;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:hover:not(:disabled)::before {
+      background: var(--b-hover);
+      box-shadow: 0 6px 14px rgba(24,25,28,.22);
+    }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-secondary { --b-bg: var(--band); --b-hover: var(--rule); --b-fg: var(--ink); }
+    .btn-step-orange { --b-bg: #18191C; --b-hover: #303238; --b-fg: #FFFFFF; }
+    .btn-step-green { --b-bg: var(--sun); --b-hover: #FFC940; --b-fg: var(--on-sun); }
+    .btn-admin { --b-bg: #18191C; --b-hover: #303238; --b-fg: #FFFFFF; }
+    .btn-save { --b-bg: var(--ok); --b-hover: #196F3D; --b-fg: #FFFFFF; }
+    .btn-export { --b-bg: var(--btn); --b-hover: var(--btn-hover); --b-fg: #FFFFFF; }
+    .btn-reset { --b-bg: var(--band); --b-hover: var(--rule); --b-fg: var(--ink-2); font-size: 14px; padding: 9px 14px; }
+    .btn-term-add { --b-bg: var(--btn); --b-hover: var(--btn-hover); width: auto; margin-top: 0; padding: 9px 14px; font-size: 13px; }
+    .btn-term-activate { --b-bg: var(--sun); --b-hover: #FFC940; --b-fg: var(--on-sun); width: auto; margin-top: 0; padding: 9px 12px; font-size: 13px; }
+    .btn-open-sheet {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 16px;
+      background: var(--head);
+      color: var(--on-head);
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .btn-open-sheet:hover { background: var(--btn); color: #fff; }
+
+    /* 進度條 */
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--page);
+      padding: 12px 0 10px 0;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 18px;
+    }
+    .step-pills { display: flex; gap: 6px; margin-bottom: 8px; }
+    .step-pill {
+      position: relative;
+      z-index: 0;
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 4px;
+      color: var(--ink-2);
+    }
+    .step-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--band);
+      border-radius: 4px;
+      transform: var(--slant);
+    }
+    .step-pill.active-1 { color: #FFFFFF; }
+    .step-pill.active-1::before { background: var(--btn); }
+    .step-pill.active-2 { color: #FFFFFF; }
+    .step-pill.active-2::before { background: #18191C; }
+    .step-pill.active-3 { color: var(--on-sun); }
+    .step-pill.active-3::before { background: var(--sun); }
+    .step-pill.done { color: var(--ok); }
+    .step-pill.done::before { background: var(--ok-soft); }
+
+    .progress-track { width: 100%; height: 9px; background: var(--band); border-radius: 99px; overflow: hidden; }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--btn), var(--sun));
+      transition: width .25s ease;
+    }
+    .progress-text {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--f-num);
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+
+    /* 三步驟標題卡片 */
+    .step-card-header {
+      position: relative;
+      overflow: hidden;
+      padding: 16px 18px;
+      border-radius: var(--r);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .step-card-header h3 {
+      margin: 0 0 6px 0;
+      border: 0;
+      padding: 0;
+      font-size: 19px;
+      transform: var(--slant);
+      transform-origin: left bottom;
+    }
+    .step-card-header p { margin: 0; font-size: 14px; line-height: 1.5; }
+    .header-blue { background: var(--btn); color: #FFFFFF; border-left: 6px solid var(--sun); }
+    .header-blue h3 { color: #FFFFFF; }
+    .header-orange { background: #18191C; color: #FFFFFF; border-left: 6px solid var(--btn); }
+    .header-orange h3 { color: #FFFFFF; }
+    .header-green { background: var(--sun); color: var(--on-sun); border-left: 6px solid #18191C; }
+    .header-green h3 { color: var(--on-sun); }
+
+    .rule-alert-red {
+      background: var(--berry-soft);
+      color: var(--link);
+      border-left: 4px solid var(--btn);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .helper-status-box {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--head);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .helper-status-box.complete { background: var(--ok-soft); border-color: var(--ok-border); border-top-color: var(--ok); color: var(--ok); }
+    .helper-status-box.highlight-warn { border: 2px solid var(--btn); background: var(--berry-soft); color: var(--link); }
+
+    .nav-row { display: flex; gap: 10px; margin-top: 18px; }
+    .nav-row .btn { flex: 1; margin-top: 0; }
+
+    .row-item {
+      background: var(--card);
+      padding: 16px;
+      border: 1px solid var(--rule);
+      border-radius: var(--r);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .row-item:hover { box-shadow: var(--shadow-up); }
+    .row-item.field-error { border: 2px solid var(--btn) !important; background: var(--berry-soft) !important; }
+    .error-hint { color: var(--link); font-size: 12px; font-weight: 700; margin-top: 5px; display: none; }
+    .row-item.field-error .error-hint { display: block; }
+
+    .admin-footer-link {
+      text-align: center;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--rule);
+    }
+    .admin-footer-link a { font-size: 12px; color: var(--ink-2); text-decoration: none; }
+    .admin-footer-link a:hover { color: var(--link); text-decoration: underline; }
+
+    /* Modal 彈窗（固定標題與底部按鈕列，中間內容獨立捲動） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,11,12,.62);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .modal-backdrop.hidden { display: none !important; }
+    .modal-card {
+      background: var(--card);
+      color: var(--ink);
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: var(--r);
+      padding: 18px 18px 14px;
+      border-top: 6px solid var(--btn);
+      box-shadow: 0 18px 40px rgba(0,0,0,.32);
+    }
+    .modal-header { flex-shrink: 0; }
+    .modal-card h3 { margin: 0 0 8px 0; }
+    .modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 4px;
+    }
+    .modal-footer {
+      flex-shrink: 0;
+      padding-top: 12px;
+      margin-top: 10px;
+      border-top: 1px solid var(--rule);
+    }
+    .modal-footer .nav-row { margin-top: 0; }
+    .preview-list {
+      font-size: 13px;
+      background: var(--band);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    /* 後台學期工具列 */
+    .term-bar {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-top: 4px solid var(--btn);
+      padding: 14px;
+      border-radius: var(--r);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .term-bar-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .term-bar label { margin: 0; font-size: 14px; color: var(--head); }
+    .term-bar select { flex: 1; min-width: 150px; padding: 8px 10px; }
+    .term-meta { font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+    .action-row { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+    .action-row .btn { flex: 1; min-width: 180px; margin-top: 0; }
+
+    .hidden { display: none; }
+    .alert {
+      padding: 10px 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .alert-danger { background: var(--berry-soft); color: var(--link); border: 1px solid var(--btn); }
+    .alert-info { background: var(--band); color: var(--head); border: 1px solid var(--rule); }
+    .alert-success { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-border); }
+    .alert-warning { background: var(--sun-soft); color: var(--sun-ink); border: 1px solid var(--sun); }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; margin-top: 10px; }
+    th { border-bottom: 2px solid var(--head); padding: 9px 6px; color: var(--head); font-weight: 700; }
+    td { border-bottom: 1px solid var(--rule); padding: 9px 6px; }
+
+    .admin-formula {
+      font-size: 13px;
+      color: var(--ink-2);
+      background: var(--card);
+      border: 1px dashed var(--rule);
+      padding: 11px 13px;
+      border-radius: 8px;
+      text-align: left;
+      margin-top: 10px;
+    }
+    .admin-select-box {
+      background: var(--band);
+      padding: 11px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--btn);
+    }
+    .past-holder-note {
+      font-size: 12px;
+      color: var(--sun-ink);
+      background: var(--sun-soft);
+      border-left: 3px solid var(--sun);
+      padding: 5px 8px;
+      margin-top: 6px;
+      border-radius: 4px;
+    }
+    .past-badge {
+      display: inline-block;
+      background: var(--sun);
+      color: var(--on-sun);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      font-weight: 700;
+      transform: var(--slant);
+    }
+    .summary-table, .unassigned-table, .subject-table {
+      background: var(--card);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .summary-table th { background: #18191C; color: #FFFFFF; padding: 12px; border: 0; }
+    .summary-table td { font-size: 15px; padding: 11px 12px; }
+    .unassigned-table th { background: var(--btn); color: #FFFFFF; padding: 10px 8px; font-size: 13px; border: 0; }
+    .unassigned-table td { font-size: 13px; padding: 9px 8px; border: 1px solid var(--rule); }
+    .subject-table th { background: #18191C; color: var(--sun); padding: 10px 8px; font-size: 13px; border: 0; }
+    .subject-table td { font-size: 13px; padding: 9px 8px; border: 1px solid var(--rule); }
+    .save-status { font-size: 13px; color: var(--ink-2); margin-top: 10px; text-align: right; font-weight: 700; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-inner h2, .step-card-header h3, .btn::before, .hero-eyebrow::before, .step-pill::before, .past-badge {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero-banner">
+  <div class="hero-deco" aria-hidden="true">
+    <i class="s3"></i><i class="s1"></i><i class="s2"></i>
+  </div>
+  <div class="hero-inner">
+    <span class="hero-eyebrow">CLASS 16 · ELECTION</span>
+    <h2 id="page-title">一六班級幹部選舉系統</h2>
+  </div>
+</header>
+
+<div class="container">
+  <div id="message-box" class="alert hidden"></div>
+
+  <!-- 登入驗證區段（零個資：登入前僅顯示座號，不含姓名與密碼） -->
+  <div id="login-section" class="panel login-panel">
+    <div class="alert alert-info">請選擇您的座號並輸入個人密碼開始投票。</div>
+    <div class="form-group">
+      <label for="login-seat-select">座號：</label>
+      <select id="login-seat-select" disabled>
+        <option value="">-- 載入中... --</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="login-student-pwd">登入密碼：</label>
+      <div class="pwd-wrap">
+        <input type="password" id="login-student-pwd" placeholder="請輸入老師給你的密碼" autocomplete="off">
+        <button type="button" class="btn-eye" onclick="togglePassword('login-student-pwd', this)">顯示</button>
+      </div>
+    </div>
+    <button class="btn" id="btn-verify" onclick="verifyStudent()" disabled>載入設定中...</button>
+    <button class="btn btn-secondary hidden" id="btn-retry-meta" onclick="loadMeta()">重新載入系統設定</button>
+    <div class="admin-footer-link">
+      <a href="javascript:void(0)" onclick="openAdminLogin()">教師管理後台</a>
+    </div>
+  </div>
+
+  <!-- 投票表單區段（3 步驟分頁） -->
+  <div id="form-section" class="hidden">
+    <div class="alert alert-info" id="welcome-text" style="margin-bottom: 10px;"></div>
+
+    <div class="progress-wrap">
+      <div class="step-pills">
+        <div class="step-pill active-1" id="pill-1">1. 幹部志願</div>
+        <div class="step-pill" id="pill-2">2. 推薦名單</div>
+        <div class="step-pill" id="pill-3">3. 小老師</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-text">
+        <span id="progress-step-label">幹部志願：0 / 10</span>
+        <span id="progress-total-label">總進度：0%</span>
+      </div>
+    </div>
+
+    <!-- 步驟 1：我的意願排序 -->
+    <div id="step-1">
+      <div class="step-card-header header-blue">
+        <h3>第一部分：我的幹部意願排序</h3>
+        <p>選出你最想擔任的 <strong>10 個職位</strong>（第 1～第 10 志願），每個志願序限填一次不可重複。</p>
+      </div>
+      <div class="rule-alert-red">【必填】請填滿 10 個志願序才能進入下一步！（其餘 3 個職位保持空白即可）</div>
+      <div id="intention-summary-box" class="helper-status-box"></div>
+      <div id="intentions-container"></div>
+      <button class="btn" onclick="goToStep(2)">下一步：第二部分 推薦名單 →</button>
+    </div>
+
+    <!-- 步驟 2：推薦名單 -->
+    <div id="step-2" class="hidden">
+      <div class="step-card-header header-orange">
+        <h3>第二部分：推薦同學名單</h3>
+        <p>請幫每個幹部職位推薦一名適合的同學（也可以推薦自己）。</p>
+      </div>
+      <div class="rule-alert-red">【必填】每個職位都要選 1 人，且「同一個人只能推薦一個職位」！（選過的人會在其他題變灰）</div>
+      <div id="recommendations-container"></div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goToStep(1, true)">← 上一步</button>
+        <button class="btn btn-step-orange" onclick="goToStep(3)">下一步：第三部分 小老師 →</button>
+      </div>
+    </div>
+
+    <!-- 步驟 3：各科小老師志願 -->
+    <div id="step-3" class="hidden">
+      <div class="step-card-header header-green">
+        <h3>第三部分：各科小老師志願（5 個）</h3>
+        <p>這個部分和上面的幹部志願<strong>無關</strong>，請選出你願意擔任小老師的 5 個科目。</p>
+      </div>
+      <div class="rule-alert-red">【必填】請選出 5 個不重複的科目，全部完成後按「檢查並送出選票」！</div>
+      <div id="helpers-container"></div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goToStep(2, true)">← 上一步</button>
+        <button class="btn btn-step-green" id="btn-review-submit" onclick="openConfirmModal()">檢查並送出選票</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 教師決策儀表板區段 -->
+  <div id="admin-section" class="hidden">
+    <h3>👑 決策與適任度儀表板</h3>
+
+    <div class="term-bar">
+      <div class="term-bar-row">
+        <label for="admin-term-select">📅 檢視學期：</label>
+        <select id="admin-term-select" onchange="switchAdminTerm()"></select>
+        <button class="btn btn-term-activate hidden" id="btn-activate-term" onclick="activateSelectedTerm()">設為開放投票</button>
+        <button class="btn btn-term-add" onclick="promptNewTerm()">＋ 新增學期並開放投票</button>
+      </div>
+      <div class="term-meta" id="admin-term-meta"></div>
+    </div>
+
+    <div id="unvoted-section" class="row-item" style="border-left: 5px solid var(--btn); margin-bottom: 20px;">
+      <h4 style="color: var(--link); margin-top: 0; margin-bottom: 10px;">⏳ 尚未完成投票名單</h4>
+      <div id="unvoted-list" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+    </div>
+
+    <div class="alert alert-info" style="font-size: 14px; text-align: left;">
+      系統已採用方案 A 計算適任度，並自動啟用跨職位<strong>互斥</strong>（已被選走的學生在其他職位會反灰）。若有歷屆紀錄，亦會標註曾擔任該職務的同學。
+    </div>
+    <div class="admin-formula" id="admin-formula-box"></div>
+    <div id="admin-results" style="margin-top: 20px;"></div>
+
+    <h3 style="margin-top: 40px; border-left-color: var(--sun);" id="summary-heading">🎉 最終當選名單總表</h3>
+    <div id="admin-summary-content"></div>
+
+    <h3 style="margin-top: 32px; border-left-color: var(--btn);" id="unassigned-heading">📋 完全未擔任幹部名單（依學生檢視）</h3>
+    <div id="unassigned-status" class="alert alert-info" style="font-size: 14px; text-align: left;"></div>
+    <div id="admin-unassigned-content"></div>
+
+    <h3 style="margin-top: 28px; border-left-color: var(--head);" id="by-subject-heading">📚 依科目查看小老師人選（僅列未擔任幹部者）</h3>
+    <div id="admin-subject-content"></div>
+
+    <div id="admin-save-status" class="save-status">尚未儲存</div>
+    <div id="admin-action-msg" class="alert hidden" style="margin-top: 10px;"></div>
+    <div id="admin-sheet-link-wrap" style="text-align: center; margin-bottom: 8px;"></div>
+
+    <div class="action-row">
+      <button class="btn btn-save" id="btn-save-draft" onclick="saveAdminDraft()">💾 儲存目前選擇</button>
+      <button class="btn btn-export" id="btn-export-sheet" onclick="exportAdminList()">📤 儲存並匯出至試算表</button>
+    </div>
+    <button class="btn btn-reset" onclick="resetAdminSelections()">清除所有選擇重新挑選</button>
+    <button class="btn btn-admin" onclick="logoutAdmin()">登出並返回首頁</button>
+  </div>
+</div>
+
+<!-- 教師密碼登入彈窗 -->
+<div id="admin-login-modal" class="modal-backdrop hidden">
+  <div class="modal-card" style="max-width: 390px;">
+    <div class="modal-header">
+      <h3>👑 教師管理後台登入</h3>
+      <div id="admin-login-error" class="alert alert-danger hidden"></div>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="admin-pwd-input">請輸入管理員密碼：</label>
+        <div class="pwd-wrap">
+          <input type="password" id="admin-pwd-input" placeholder="輸入後台密碼" autocomplete="off">
+          <button type="button" class="btn-eye" onclick="togglePassword('admin-pwd-input', this)">顯示</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="closeAdminLogin()">取消</button>
+        <button class="btn btn-admin" id="btn-admin-submit" onclick="submitAdminLogin()">登入</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 學生送出前確認預覽彈窗 -->
+<div id="confirm-submit-modal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 style="border-left-color: var(--sun);">📋 送出前最後確認</h3>
+      <p style="font-size: 14px; color: var(--link); font-weight: 700; margin: 0 0 10px 0;">送出後就不能再修改了！請捲動檢查以下內容是否正確：</p>
+    </div>
+    <div id="confirm-preview-body" class="modal-body"></div>
+    <div class="modal-footer">
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="closeConfirmModal()">← 返回修改</button>
+        <button class="btn btn-step-green" id="btn-confirm-send" onclick="submitForm()">✅ 確認送出選票</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbwxVUaJRWvcLvYdn_9MseARnhWm2cZouNHCpkQl30N9a0Mmh8auoRRd-rQRdcCgGnz6/exec";
+
+  let ROLES = [];
+  let ROLE_DESC = {};
+  let STUDENTS = [];
+  let SEAT_NUMBERS = [];
+  let HELPER_SUBJECTS = [];
+  let SCORING = {};
+  let INITIAL_TERM = "";
+
+  let currentSeat = "";
+  let currentStudent = "";
+  let currentStudentPwd = "";
+  let adminPasswordCache = "";
+  let activeVotingTerm = "";
+  let activeAdminTerm = "";
+  let currentStep = 1;
+  let currentHelperPrefs = {};
+  let cachedSpreadsheetUrl = "";
+  let hasUnsavedVote = false;
+  let adminIsDirty = false;
+  let metaLoaded = false;
+
+  async function apiGetMeta() {
+    const res = await fetch(GAS_EXEC_URL, {
+      method: "GET",
+      credentials: "omit",
+      cache: "no-store"
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }
+
+  async function apiPost(payload) {
+    const res = await fetch(GAS_EXEC_URL, {
+      method: "POST",
+      credentials: "omit",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }
+
+  window.addEventListener("beforeunload", function(e) {
+    if (hasUnsavedVote || adminIsDirty) {
+      e.preventDefault();
+      e.returnValue = "您有尚未送出或尚未儲存的資料，確定要離開嗎？";
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("login-student-pwd").addEventListener("keydown", function(e) {
+      if (e.key === "Enter" && metaLoaded) verifyStudent();
+    });
+    document.getElementById("admin-pwd-input").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") submitAdminLogin();
+    });
+    loadMeta();
+  });
+
+  window.loadMeta = async function() {
+    const seatSelect = document.getElementById("login-seat-select");
+    const btnVerify = document.getElementById("btn-verify");
+    const btnRetry = document.getElementById("btn-retry-meta");
+
+    seatSelect.disabled = true;
+    seatSelect.innerHTML = `<option value="">-- 載入中... --</option>`;
+    btnVerify.disabled = true;
+    btnVerify.innerText = "載入設定中...";
+    btnRetry.classList.add("hidden");
+    document.getElementById("message-box").classList.add("hidden");
+
+    try {
+      const meta = await apiGetMeta();
+      if (!meta || !meta.ok) {
+        throw new Error((meta && meta.message) || "無法取得系統設定");
+      }
+
+      ROLES = meta.roles || [];
+      ROLE_DESC = meta.roleDesc || {};
+      HELPER_SUBJECTS = meta.helperSubjects || [];
+      SCORING = meta.scoring || {};
+      SEAT_NUMBERS = meta.seatNumbers || [];
+      INITIAL_TERM = meta.currentTerm || "";
+      activeVotingTerm = INITIAL_TERM;
+      metaLoaded = true;
+
+      document.getElementById("page-title").innerText = `${INITIAL_TERM} 一六班級幹部選舉系統`;
+      document.title = `${INITIAL_TERM} 一六班級幹部選舉系統`;
+
+      seatSelect.innerHTML = `<option value="">-- 請選擇座號 --</option>`;
+      SEAT_NUMBERS.forEach(seat => {
+        seatSelect.options.add(new Option(`${seat} 號`, seat));
+      });
+      seatSelect.disabled = false;
+      btnVerify.disabled = false;
+      btnVerify.innerText = "驗證身分並開始";
+    } catch (err) {
+      metaLoaded = false;
+      seatSelect.innerHTML = `<option value="">-- 載入失敗 --</option>`;
+      btnVerify.innerText = "驗證身分並開始";
+      btnRetry.classList.remove("hidden");
+      showMessage("載入系統設定失敗：" + err.message + "，請按下方按鈕重試或確認網路連線。", false);
+    }
+  };
+
+  window.togglePassword = function(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    if (inp.type === "password") {
+      inp.type = "text";
+      btn.innerText = "隱藏";
+    } else {
+      inp.type = "password";
+      btn.innerText = "顯示";
+    }
+  };
+
+  window.verifyStudent = async function() {
+    if (!metaLoaded) {
+      showMessage("系統設定尚未載入完成，請稍候或重新載入。", false);
+      return;
+    }
+    const seat = document.getElementById("login-seat-select").value;
+    const pwd = document.getElementById("login-student-pwd").value;
+    if (!seat) {
+      showMessage("請先選擇您的座號！", false);
+      return;
+    }
+    if (!pwd.trim()) {
+      showMessage("請輸入登入密碼！", false);
+      return;
+    }
+
+    const btn = document.getElementById("btn-verify");
+    btn.disabled = true;
+    btn.innerText = "驗證中...";
+
+    try {
+      const res = await apiPost({
+        action: "verifyStudentLogin",
+        seat: seat,
+        password: pwd.trim()
+      });
+      if (res.valid) {
+        currentSeat = seat;
+        currentStudent = res.studentId;
+        currentStudentPwd = pwd.trim();
+        STUDENTS = res.students || [];
+        if (res.term) {
+          INITIAL_TERM = res.term;
+          activeVotingTerm = res.term;
+          document.getElementById("page-title").innerText = `${res.term} 一六班級幹部選舉系統`;
+        }
+        hasUnsavedVote = true;
+        startVoting();
+      } else {
+        showMessage(res.message || "驗證失敗，請重新確認。", false);
+        btn.disabled = false;
+        btn.innerText = "驗證身分並開始";
+      }
+    } catch (err) {
+      showMessage("驗證時發生錯誤：" + err.message, false);
+      btn.disabled = false;
+      btn.innerText = "驗證身分並開始";
+    }
+  };
+
+  window.openAdminLogin = function() {
+    document.getElementById("admin-login-error").classList.add("hidden");
+    const inp = document.getElementById("admin-pwd-input");
+    inp.value = "";
+    inp.type = "password";
+    document.getElementById("admin-login-modal").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => inp.focus(), 50);
+  };
+
+  window.closeAdminLogin = function() {
+    document.getElementById("admin-login-modal").classList.add("hidden");
+    document.body.style.overflow = "";
+  };
+
+  window.submitAdminLogin = async function() {
+    const pwd = document.getElementById("admin-pwd-input").value;
+    const errBox = document.getElementById("admin-login-error");
+    const btn = document.getElementById("btn-admin-submit");
+    if (!pwd) {
+      errBox.innerText = "請輸入密碼！";
+      errBox.classList.remove("hidden");
+      return;
+    }
+    btn.disabled = true;
+    btn.innerText = "驗證中...";
+    try {
+      if (!metaLoaded) {
+        const meta = await apiGetMeta();
+        if (meta && meta.ok) {
+          ROLES = meta.roles || [];
+          ROLE_DESC = meta.roleDesc || {};
+          HELPER_SUBJECTS = meta.helperSubjects || [];
+          SCORING = meta.scoring || {};
+          SEAT_NUMBERS = meta.seatNumbers || [];
+          INITIAL_TERM = meta.currentTerm || "";
+          metaLoaded = true;
+        }
+      }
+      const res = await apiPost({
+        action: "verifyAdmin",
+        password: pwd
+      });
+      btn.disabled = false;
+      btn.innerText = "登入";
+      if (res.valid) {
+        closeAdminLogin();
+        adminPasswordCache = pwd;
+        STUDENTS = res.students || [];
+        activeVotingTerm = res.activeTerm;
+        cachedSpreadsheetUrl = res.spreadsheetUrl || "";
+        renderTermOptions(res.terms, res.term, res.activeTerm);
+        showAdminDashboard(res.term, res.data, res.savedSelections || {}, res.savedAt || "", res.pastHolders || {});
+      } else {
+        errBox.innerText = "教師密碼錯誤，拒絕存取！";
+        errBox.classList.remove("hidden");
+      }
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerText = "登入";
+      errBox.innerText = "登入失敗：" + err.message;
+      errBox.classList.remove("hidden");
+    }
+  };
+
+  window.startVoting = function() {
+    document.getElementById("login-section").classList.add("hidden");
+    document.getElementById("form-section").classList.remove("hidden");
+    document.getElementById("welcome-text").innerText = `歡迎，${currentStudent}！（學期：${INITIAL_TERM}）`;
+    document.getElementById("message-box").classList.add("hidden");
+
+    const intContainer = document.getElementById("intentions-container");
+    const recContainer = document.getElementById("recommendations-container");
+    const helperContainer = document.getElementById("helpers-container");
+    intContainer.innerHTML = "";
+    recContainer.innerHTML = "";
+    helperContainer.innerHTML = "";
+
+    ROLES.forEach(role => {
+      const descText = ROLE_DESC[role] ? ROLE_DESC[role] : "";
+      const descHtml = descText ? `<p class="role-desc">${descText}</p>` : "";
+
+      let intHtml = `
+        <div class="form-group row-item">
+          <label>${role}</label>
+          ${descHtml}
+          <select class="intention-select" data-role="${role}" onchange="onFieldChange(this, 'intention-select')">
+            <option value="">-- 不排 / 保留空白 --</option>`;
+      for (let i = 1; i <= 10; i++) {
+        intHtml += `<option value="第${i}志願">第${i}志願</option>`;
+      }
+      intHtml += `</select></div>`;
+      intContainer.innerHTML += intHtml;
+
+      let recHtml = `
+        <div class="form-group row-item">
+          <label>${role}</label>
+          ${descHtml}
+          <select class="recommend-select" data-role="${role}" onchange="onFieldChange(this, 'recommend-select')">
+            <option value="">-- 請選擇推薦同學 (必填) --</option>`;
+      STUDENTS.forEach(student => {
+        const displayLabel = student === currentStudent ? `${student}（我自己）` : student;
+        recHtml += `<option value="${student}">${displayLabel}</option>`;
+      });
+      recHtml += `</select><span class="error-hint">⚠️ 這一題還沒選推薦同學！</span></div>`;
+      recContainer.innerHTML += recHtml;
+    });
+
+    for (let i = 1; i <= 5; i++) {
+      let hHtml = `
+        <div class="form-group row-item">
+          <label>小老師 第 ${i} 志願</label>
+          <select class="helper-select" data-index="${i - 1}" onchange="onFieldChange(this, 'helper-select')">
+            <option value="">-- 請選擇願意擔任的科目 (必填) --</option>`;
+      HELPER_SUBJECTS.forEach(subj => {
+        hHtml += `<option value="${subj}">${subj}</option>`;
+      });
+      hHtml += `</select><span class="error-hint">⚠️ 請選擇小老師第 ${i} 志願科目！</span></div>`;
+      helperContainer.innerHTML += hHtml;
+    }
+
+    updateProgress();
+    showStep(1);
+  };
+
+  window.onFieldChange = function(el, className) {
+    if (el.value !== "") {
+      el.closest(".row-item").classList.remove("field-error");
+    }
+    updateDropdowns(className);
+    updateProgress();
+  };
+
+  function updateIntentionSummary() {
+    const box = document.getElementById("intention-summary-box");
+    if (!box) return;
+    const pickedByRank = {};
+    document.querySelectorAll(".intention-select").forEach(s => {
+      if (s.value) {
+        const m = s.value.match(/第(\d+)志願/);
+        if (m) pickedByRank[parseInt(m[1], 10)] = s.dataset.role;
+      }
+    });
+
+    const missing = [];
+    const filledParts = [];
+    for (let i = 1; i <= 10; i++) {
+      if (pickedByRank[i]) {
+        filledParts.push(`第${i}：${pickedByRank[i]}`);
+      } else {
+        missing.push(`第${i}`);
+      }
+    }
+
+    if (missing.length === 0) {
+      box.className = "helper-status-box complete";
+      box.innerHTML = `<strong>✅ 10 個志願序已全數排完！</strong><br>${filledParts.join(" ｜ ")}`;
+    } else {
+      box.className = "helper-status-box";
+      box.innerHTML =
+        `<strong>📌 還缺 ${missing.length} 個志願序：</strong>${missing.join("、")}志願` +
+        (filledParts.length > 0 ? `<br><span style="color:var(--ink-2);">已排好：${filledParts.join(" ｜ ")}</span>` : "");
+    }
+  }
+
+  function updateProgress() {
+    const intCount = Array.from(document.querySelectorAll(".intention-select")).filter(s => s.value !== "").length;
+    const recCount = Array.from(document.querySelectorAll(".recommend-select")).filter(s => s.value !== "").length;
+    const helperCount = Array.from(document.querySelectorAll(".helper-select")).filter(s => s.value !== "").length;
+
+    const totalDone = Math.min(intCount, 10) + recCount + helperCount;
+    const totalGoal = 10 + ROLES.length + 5;
+    const pct = totalGoal > 0 ? Math.round((totalDone / totalGoal) * 100) : 0;
+
+    document.getElementById("progress-fill").style.width = pct + "%";
+    document.getElementById("progress-total-label").innerText = `總進度：${pct}%`;
+
+    if (currentStep === 1) {
+      document.getElementById("progress-step-label").innerText = `幹部志願：${intCount} / 10`;
+    } else if (currentStep === 2) {
+      document.getElementById("progress-step-label").innerText = `推薦名單：${recCount} / ${ROLES.length}`;
+    } else {
+      document.getElementById("progress-step-label").innerText = `小老師志願：${helperCount} / 5`;
+    }
+
+    const p1 = document.getElementById("pill-1");
+    const p2 = document.getElementById("pill-2");
+    const p3 = document.getElementById("pill-3");
+    p1.className = "step-pill" + (currentStep === 1 ? " active-1" : (intCount >= 10 ? " done" : ""));
+    p2.className = "step-pill" + (currentStep === 2 ? " active-2" : (recCount >= ROLES.length ? " done" : ""));
+    p3.className = "step-pill" + (currentStep === 3 ? " active-3" : (helperCount >= 5 ? " done" : ""));
+
+    updateIntentionSummary();
+  }
+
+  function showStep(stepNum) {
+    currentStep = stepNum;
+    [1, 2, 3].forEach(n => {
+      document.getElementById("step-" + n).classList.toggle("hidden", n !== stepNum);
+    });
+    document.getElementById("message-box").classList.add("hidden");
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function scrollToFirstError(selectEl) {
+    const card = selectEl.closest(".row-item");
+    card.classList.add("field-error");
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    selectEl.focus();
+  }
+
+  function validateStep1() {
+    const selects = Array.from(document.querySelectorAll(".intention-select"));
+    const filled = selects.filter(s => s.value !== "").length;
+    if (filled < 10) {
+      showMessage(`你還差 ${10 - filled} 個志願序！請從下面任選空白的職位補齊第 1～第 10 志願。`, false);
+      const summaryBox = document.getElementById("intention-summary-box");
+      summaryBox.classList.add("highlight-warn");
+      summaryBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      return false;
+    }
+    return true;
+  }
+
+  function validateStep2() {
+    const selects = Array.from(document.querySelectorAll(".recommend-select"));
+    let firstEmpty = null;
+    let missingCount = 0;
+    selects.forEach(s => {
+      if (s.value === "") {
+        s.closest(".row-item").classList.add("field-error");
+        if (!firstEmpty) firstEmpty = s;
+        missingCount++;
+      } else {
+        s.closest(".row-item").classList.remove("field-error");
+      }
+    });
+    if (firstEmpty) {
+      showMessage(`第二部分還有 ${missingCount} 個職位未選推薦同學，已為你跳到漏填的題目！`, false);
+      scrollToFirstError(firstEmpty);
+      return false;
+    }
+    return true;
+  }
+
+  function validateStep3() {
+    const selects = Array.from(document.querySelectorAll(".helper-select"));
+    let firstEmpty = null;
+    let missingCount = 0;
+    selects.forEach(s => {
+      if (s.value === "") {
+        s.closest(".row-item").classList.add("field-error");
+        if (!firstEmpty) firstEmpty = s;
+        missingCount++;
+      } else {
+        s.closest(".row-item").classList.remove("field-error");
+      }
+    });
+    if (firstEmpty) {
+      showMessage(`第三部分還有 ${missingCount} 個小老師志願未選科目，已為你跳到漏填的題目！`, false);
+      scrollToFirstError(firstEmpty);
+      return false;
+    }
+    return true;
+  }
+
+  window.goToStep = function(targetStep, skipValidation) {
+    if (!skipValidation) {
+      if (currentStep === 1 && targetStep > 1 && !validateStep1()) return;
+      if (currentStep === 2 && targetStep > 2 && !validateStep2()) return;
+    }
+    showStep(targetStep);
+  };
+
+  window.updateDropdowns = function(className) {
+    const selects = document.querySelectorAll(`.${className}`);
+    const selectedValues = Array.from(selects).map(s => s.value).filter(v => v !== "");
+
+    selects.forEach(select => {
+      const currentValue = select.value;
+      Array.from(select.options).forEach(option => {
+        if (option.value === "") return;
+        option.disabled = selectedValues.includes(option.value) && option.value !== currentValue;
+      });
+    });
+  };
+
+  window.openConfirmModal = function() {
+    if (!validateStep1()) { showStep(1); validateStep1(); return; }
+    if (!validateStep2()) { showStep(2); validateStep2(); return; }
+    if (!validateStep3()) return;
+
+    const pickedByRank = {};
+    document.querySelectorAll(".intention-select").forEach(s => {
+      const m = s.value.match(/第(\d+)志願/);
+      if (m) pickedByRank[parseInt(m[1], 10)] = s.dataset.role;
+    });
+    const intLines = [];
+    for (let i = 1; i <= 10; i++) {
+      intLines.push(`<strong>第${i}志願：</strong>${pickedByRank[i] || ""}`);
+    }
+
+    const recLines = [];
+    document.querySelectorAll(".recommend-select").forEach(s => {
+      recLines.push(`<strong>${s.dataset.role}：</strong>${s.value}`);
+    });
+
+    const helperLines = [];
+    document.querySelectorAll(".helper-select").forEach((s, i) => {
+      helperLines.push(`<strong>第${i + 1}志願：</strong>${s.value}`);
+    });
+
+    document.getElementById("confirm-preview-body").innerHTML =
+      `<div class="preview-list"><div style="color:var(--link); font-weight:700; margin-bottom:4px;">1. 我的幹部志願（10 項）</div>${intLines.join("<br>")}</div>` +
+      `<div class="preview-list"><div style="color:var(--head); font-weight:700; margin-bottom:4px;">2. 推薦同學名單（${recLines.length} 項）</div>${recLines.join("<br>")}</div>` +
+      `<div class="preview-list"><div style="color:var(--sun-ink); font-weight:700; margin-bottom:4px;">3. 小老師志願（5 科）</div>${helperLines.join("<br>")}</div>`;
+
+    document.getElementById("confirm-submit-modal").classList.remove("hidden");
+    document.getElementById("confirm-preview-body").scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  };
+
+  window.closeConfirmModal = function() {
+    document.getElementById("confirm-submit-modal").classList.add("hidden");
+    document.body.style.overflow = "";
+  };
+
+  window.submitForm = async function() {
+    const intentions = {};
+    const recommendations = {};
+    const helpers = [];
+
+    document.querySelectorAll(".intention-select").forEach(s => {
+      intentions[s.dataset.role] = s.value;
+    });
+    document.querySelectorAll(".recommend-select").forEach(s => {
+      recommendations[s.dataset.role] = s.value;
+    });
+    document.querySelectorAll(".helper-select").forEach(s => {
+      helpers.push(s.value);
+    });
+
+    const btn = document.getElementById("btn-confirm-send");
+    btn.disabled = true;
+    btn.innerText = "資料送出中...";
+
+    try {
+      const response = await apiPost({
+        action: "submitVote",
+        seat: currentSeat,
+        password: currentStudentPwd,
+        intentions: intentions,
+        recommendations: recommendations,
+        helpers: helpers
+      });
+      if (response.success) {
+        hasUnsavedVote = false;
+        closeConfirmModal();
+        document.getElementById("form-section").innerHTML =
+          `<div class="alert alert-success" style="font-size: 18px; padding: 26px;"><h2 style="color:var(--ok); margin-top:0;">🎉 投票完成！</h2><p>${response.message}</p><p style="font-size:14px; color:var(--ink-2);">可以關閉這個頁面了，謝謝你！</p></div>`;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        closeConfirmModal();
+        showMessage(response.message, false);
+        btn.disabled = false;
+        btn.innerText = "✅ 確認送出選票";
+      }
+    } catch (err) {
+      closeConfirmModal();
+      showMessage("送出失敗：" + err.message, false);
+      btn.disabled = false;
+      btn.innerText = "✅ 確認送出選票";
+    }
+  };
+
+  // ==========================================
+  // 教師後台區
+  // ==========================================
+
+  function confirmDiscardAdminChanges() {
+    if (!adminIsDirty) return true;
+    return confirm(`「${activeAdminTerm}」有尚未儲存的變更，確定要放棄變更並繼續嗎？`);
+  }
+
+  function renderTermOptions(terms, selectedTerm, openTerm) {
+    activeVotingTerm = openTerm;
+    const sel = document.getElementById("admin-term-select");
+    sel.innerHTML = "";
+    (terms || [openTerm]).forEach(t => {
+      const label = t === openTerm ? `${t}（🟢 目前開放投票）` : `${t}（🔒 已封存）`;
+      const opt = new Option(label, t);
+      if (t === selectedTerm) opt.selected = true;
+      sel.options.add(opt);
+    });
+
+    document.getElementById("btn-activate-term").classList.toggle("hidden", selectedTerm === openTerm);
+    document.getElementById("admin-term-meta").innerHTML =
+      `目前學生端開放投票學期：<strong>${openTerm}</strong>（其他學期已自動封存，僅供後台檢視與匯出，免改程式碼或重新部署）`;
+  }
+
+  window.switchAdminTerm = async function() {
+    const sel = document.getElementById("admin-term-select");
+    const targetTerm = sel.value;
+    if (!confirmDiscardAdminChanges()) {
+      sel.value = activeAdminTerm;
+      return;
+    }
+    document.getElementById("admin-action-msg").classList.add("hidden");
+    document.getElementById("admin-save-status").innerText = `正在載入「${targetTerm}」資料...`;
+    try {
+      const res = await apiPost({
+        action: "loadAdminTerm",
+        password: adminPasswordCache,
+        term: targetTerm
+      });
+      if (res.success) {
+        renderTermOptions(res.terms, res.term, res.activeTerm);
+        showAdminDashboard(res.term, res.data, res.savedSelections || {}, res.savedAt || "", res.pastHolders || {});
+      } else {
+        showAdminActionMsg(res.message, "danger");
+      }
+    } catch (err) {
+      showAdminActionMsg("載入失敗：" + err.message, "danger");
+    }
+  };
+
+  window.promptNewTerm = async function() {
+    if (!confirmDiscardAdminChanges()) return;
+    const input = prompt("請輸入新學期名稱（例如：115-2、116-1）：\n\n確認後將自動：\n1. 建立新學期工作表\n2. 開放學生投進新學期\n3. 自動封存舊學期（" + activeVotingTerm + "）", "");
+    if (input === null) return;
+    const newTerm = input.trim();
+    if (!newTerm) return;
+
+    document.getElementById("admin-save-status").innerText = `正在建立並切換至「${newTerm}」...`;
+    try {
+      const res = await apiPost({
+        action: "createNewTerm",
+        password: adminPasswordCache,
+        newTerm: newTerm
+      });
+      if (res.success) {
+        renderTermOptions(res.terms, res.term, res.activeTerm);
+        showAdminDashboard(res.term, res.data, res.savedSelections || {}, res.savedAt || "", res.pastHolders || {});
+        showAdminActionMsg(res.message, "success");
+        document.getElementById("page-title").innerText = `${res.activeTerm} 一六班級幹部選舉系統`;
+      } else {
+        showAdminActionMsg(res.message, "danger");
+      }
+    } catch (err) {
+      showAdminActionMsg("建立失敗：" + err.message, "danger");
+    }
+  };
+
+  window.activateSelectedTerm = async function() {
+    if (!confirmDiscardAdminChanges()) return;
+    if (!confirm(`確定要將「${activeAdminTerm}」設為目前開放學生投票的學期嗎？\n（目前的「${activeVotingTerm}」將自動封存）`)) return;
+    try {
+      const res = await apiPost({
+        action: "setActiveTerm",
+        password: adminPasswordCache,
+        term: activeAdminTerm
+      });
+      if (res.success) {
+        renderTermOptions(res.terms, res.term, res.activeTerm);
+        showAdminDashboard(res.term, res.data, res.savedSelections || {}, res.savedAt || "", res.pastHolders || {});
+        showAdminActionMsg(res.message, "success");
+        document.getElementById("page-title").innerText = `${res.activeTerm} 一六班級幹部選舉系統`;
+      } else {
+        showAdminActionMsg(res.message, "danger");
+      }
+    } catch (err) {
+      showAdminActionMsg("切換失敗：" + err.message, "danger");
+    }
+  };
+
+  window.logoutAdmin = function() {
+    if (!confirmDiscardAdminChanges()) return;
+    adminIsDirty = false;
+    location.reload();
+  };
+
+  function getPastEntriesForRole(pastHolders, roleName) {
+    if (!pastHolders) return [];
+    if (roleName === "風紀股長或副風紀股長") {
+      return [...(pastHolders["風紀股長"] || []), ...(pastHolders["副風紀股長"] || [])];
+    }
+    if (roleName === "學藝股長及副學藝股長") {
+      return [...(pastHolders["學藝股長"] || []), ...(pastHolders["副學藝股長"] || [])];
+    }
+    return pastHolders[roleName] || [];
+  }
+
+  function getPastTermsForStudent(entries, student) {
+    return entries.filter(e => e.student === student).map(e => e.term);
+  }
+
+  window.showAdminDashboard = function(term, data, savedSelections, savedAt, pastHolders) {
+    activeAdminTerm = term;
+    adminIsDirty = false;
+    currentHelperPrefs = data.helperPrefs || {};
+    document.getElementById("login-section").classList.add("hidden");
+    document.getElementById("admin-section").classList.remove("hidden");
+    document.getElementById("message-box").classList.add("hidden");
+    document.getElementById("summary-heading").innerText = `🎉 ${term} 最終當選名單總表`;
+    renderSpreadsheetLink(cachedSpreadsheetUrl);
+
+    document.getElementById("admin-formula-box").innerHTML =
+      `<strong>💡 適任指數計算公式（方案 A）：</strong><br>` +
+      `【推薦積分】他人推薦 1 票 = ${SCORING.peerVoteWeight} 分 ｜ 有他推的自薦 = ${SCORING.selfVoteWithPeer} 分 ｜ 無他推的自薦 = ${SCORING.selfVoteAlone} 分<br>` +
+      `【意願加權】第1志願 +${SCORING.intentionMaxScore}分｜依序遞減至第${SCORING.intentionMaxScore}志願 +1分｜無意願 ${SCORING.noIntentionPenalty}分`;
+
+    const unvotedContainer = document.getElementById("unvoted-list");
+    if (data.unvoted && data.unvoted.length > 0) {
+      document.getElementById("unvoted-section").querySelector("h4").innerText = `⏳ ${term} 尚未完成投票名單 (${data.unvoted.length} 人)`;
+      unvotedContainer.innerHTML = data.unvoted.map(s => `<span style="background: var(--berry-soft); color: var(--link); padding: 4px 10px; border-radius: 4px; font-size: 13px; font-weight: 700;">${s}</span>`).join("");
+    } else {
+      document.getElementById("unvoted-section").querySelector("h4").innerText = `🎉 ${term} 全班皆已完成投票！`;
+      unvotedContainer.innerHTML = `<span style="color: var(--ok); font-weight: 700;">太棒了！所有學生都已提交選票。</span>`;
+    }
+
+    const scoreMap = {};
+    data.roles.forEach(role => {
+      scoreMap[role] = {};
+      if (data.results[role]) {
+        data.results[role].forEach(item => {
+          scoreMap[role][item.name] = item;
+        });
+      }
+    });
+
+    let html = "";
+    data.roles.forEach(role => {
+      const roleData = data.results[role];
+      const rolePastAll = getPastEntriesForRole(pastHolders, role);
+      html += `<div class="row-item"><h4 style="color: var(--head); font-size: 18px; border-left: 4px solid var(--btn); padding-left: 10px; margin-top: 0;">${role}</h4>`;
+
+      html += `<div class="admin-select-box">
+                <label style="color: var(--head);">🏆 確認當選人：</label>`;
+
+      const renderSelect = (displayTitle) => {
+        const savedVal = (savedSelections && savedSelections[displayTitle]) ? savedSelections[displayTitle] : "";
+        const exactPast = (pastHolders && pastHolders[displayTitle]) ? pastHolders[displayTitle] : [];
+
+        let selectHtml = `<div style="margin-top: 5px; display: flex; align-items: center;">
+                            ${displayTitle !== role ? `<span style="width: 85px; font-weight: 700; color: var(--ink); font-size: 14px;">${displayTitle}</span>` : ""}
+                            <select class="admin-final-select" data-role="${displayTitle}" data-source-role="${role}" onchange="updateAdminSelection(true)" style="flex: 1; padding: 8px; ${displayTitle !== role ? "margin-left: 5px;" : ""}">
+                              <option value="">-- 尚未決定 --</option>`;
+        STUDENTS.forEach(student => {
+          const stat = scoreMap[role][student];
+          const pastTerms = getPastTermsForStudent(rolePastAll, student);
+          const pastTag = pastTerms.length > 0 ? ` [曾任${pastTerms.join("/")}]` : "";
+          let label = student + pastTag;
+          if (stat !== undefined) {
+            label = `${student}${pastTag} (適任度: ${stat.score}分｜他推${stat.peerVotes}票｜${stat.intention})`;
+          }
+          const selectedAttr = (student === savedVal) ? " selected" : "";
+          selectHtml += `<option value="${student}"${selectedAttr}>${label}</option>`;
+        });
+        selectHtml += `</select></div>`;
+
+        if (exactPast.length > 0) {
+          const text = exactPast.map(e => `${e.student} (${e.term})`).join("、");
+          selectHtml += `<div class="past-holder-note">📌 ${displayTitle} 歷屆曾任：<strong>${text}</strong></div>`;
+        }
+        return selectHtml;
+      };
+
+      if (role === "風紀股長或副風紀股長") {
+        html += renderSelect("風紀股長");
+        html += renderSelect("副風紀股長");
+      } else if (role === "學藝股長及副學藝股長") {
+        html += renderSelect("學藝股長");
+        html += renderSelect("副學藝股長");
+      } else {
+        html += renderSelect(role);
+      }
+
+      html += `</div>`;
+
+      if (!roleData || roleData.length === 0) {
+        html += `<p style="color: var(--ink-2);">尚未有任何推薦資料</p>`;
+      } else {
+        html += `<table><tr><th>候選人</th><th>適任指數</th><th>得票結構</th><th>本人的意願</th></tr>`;
+        roleData.forEach((item, index) => {
+          const intStyle = item.intention !== "無意願" ? "color: var(--link); font-weight: 700;" : "color: var(--ink-2);";
+          const rowStyle = index === 0 ? "background-color: var(--sun-soft); border-left: 3px solid var(--sun);" : "";
+
+          let selfVoteBadge = "";
+          if (item.selfVotes > 0) {
+            const selfPts = item.peerVotes > 0 ? SCORING.selfVoteWithPeer : SCORING.selfVoteAlone;
+            selfVoteBadge = `<span style="background:var(--berry-soft); color:var(--link); font-size:11px; padding:1px 5px; border-radius:3px; margin-left:4px; font-weight:700;">自薦+${selfPts}</span>`;
+          }
+
+          const pastTerms = getPastTermsForStudent(rolePastAll, item.name);
+          const pastBadge = pastTerms.length > 0
+            ? `<span class="past-badge">曾任${pastTerms.join("/")}</span>`
+            : "";
+
+          html += `<tr style="${rowStyle}">
+                      <td style="font-weight: ${index === 0 ? "700" : "400"}; color: var(--head);">${item.name}${pastBadge}</td>
+                      <td style="color: var(--link); font-family: var(--f-num); font-weight: 700; font-size: 16px;">${item.score} 分</td>
+                      <td style="color: var(--ink-2); font-size: 13px;">他推:${item.peerVotes} 票 ${selfVoteBadge}</td>
+                      <td style="${intStyle}">${item.intention}</td>
+                    </tr>`;
+        });
+        html += `</table>`;
+      }
+      html += `</div>`;
+    });
+    document.getElementById("admin-results").innerHTML = html;
+
+    document.getElementById("admin-save-status").innerText = savedAt
+      ? `「${term}」上次儲存時間：${savedAt}`
+      : `「${term}」尚未儲存`;
+    updateAdminSelection(false);
+  };
+
+  function renderSpreadsheetLink(url) {
+    const wrap = document.getElementById("admin-sheet-link-wrap");
+    if (url) {
+      wrap.innerHTML = `<a href="${url}" target="_blank" rel="noopener noreferrer" class="btn-open-sheet">🔗 前往開啟 Google 試算表</a>`;
+    } else {
+      wrap.innerHTML = "";
+    }
+  }
+
+  window.updateAdminSelection = function(isDirty) {
+    const selects = document.querySelectorAll(".admin-final-select");
+    const selectedStudents = Array.from(selects).map(s => s.value).filter(v => v !== "");
+    const remainingCount = selects.length - selectedStudents.length;
+
+    selects.forEach(select => {
+      const currentValue = select.value;
+      Array.from(select.options).forEach(option => {
+        if (option.value === "") return;
+        option.disabled = selectedStudents.includes(option.value) && option.value !== currentValue;
+      });
+    });
+
+    let summaryHtml = `<table class="summary-table"><tr><th style="width: 40%;">職務</th><th>當選人</th></tr>`;
+    selects.forEach(select => {
+      const role = select.dataset.role;
+      const student = select.value || "<span style='color:var(--ink-2); font-weight:400;'>等待導師確認中...</span>";
+      const bgStyle = select.value ? "background-color: var(--band);" : "";
+      summaryHtml += `<tr style="${bgStyle}"><td><strong>${role}</strong></td><td style="font-weight:700; color:var(--head);">${student}</td></tr>`;
+    });
+    summaryHtml += `</table>`;
+    document.getElementById("admin-summary-content").innerHTML = summaryHtml;
+
+    const unassignedStudents = STUDENTS.filter(s => !selectedStudents.includes(s));
+    const unassignedHeading = document.getElementById("unassigned-heading");
+    const unassignedStatus = document.getElementById("unassigned-status");
+    const unassignedBox = document.getElementById("admin-unassigned-content");
+
+    unassignedHeading.innerText = `📋 ${activeAdminTerm} 完全未擔任幹部名單（共 ${unassignedStudents.length} 人）`;
+    if (remainingCount === 0) {
+      unassignedStatus.className = "alert alert-success";
+      unassignedStatus.innerText = `✅ 幹部名單已全數確認！以下 ${unassignedStudents.length} 位同學尚未擔任班級幹部，可供各科任課老師挑選為小老師。`;
+    } else {
+      unassignedStatus.className = "alert alert-warning";
+      unassignedStatus.innerText = `ℹ️ 目前尚有 ${remainingCount} 個幹部職務未確認，以下為「暫時」未擔任幹部的名單（供預覽參考）。`;
+    }
+
+    if (unassignedStudents.length === 0) {
+      unassignedBox.innerHTML = `<p style="color:var(--ok); font-weight:700;">全班同學皆已擔任班級幹部！</p>`;
+    } else {
+      let uHtml = `<table class="unassigned-table"><tr><th style="width: 8%;">序號</th><th style="width: 24%;">座號姓名</th><th>本人填寫的小老師志願（1→5）</th></tr>`;
+      unassignedStudents.forEach((student, idx) => {
+        const prefs = (currentHelperPrefs[student] || []).filter(x => x);
+        const prefText = prefs.length > 0 ? prefs.join(" → ") : "<span style='color:var(--ink-2);'>（無小老師志願紀錄）</span>";
+        uHtml += `<tr><td>${idx + 1}</td><td style="font-weight:700; color:var(--head);">${student}</td><td>${prefText}</td></tr>`;
+      });
+      uHtml += `</table>`;
+      unassignedBox.innerHTML = uHtml;
+    }
+
+    let subjHtml = `<table class="subject-table"><tr><th style="width: 18%;">科目</th><th style="width: 12%;">人數</th><th>未擔任幹部的意願同學（依志願序排列）</th></tr>`;
+    HELPER_SUBJECTS.forEach(subj => {
+      const matches = [];
+      unassignedStudents.forEach(student => {
+        const prefs = currentHelperPrefs[student] || [];
+        const idx = prefs.indexOf(subj);
+        if (idx !== -1) {
+          matches.push({ student: student, rank: idx + 1 });
+        }
+      });
+      matches.sort((a, b) => a.rank - b.rank);
+      const text = matches.length > 0
+        ? matches.map(m => `${m.student} <span style="color:var(--link); font-weight:700;">(第${m.rank}志願)</span>`).join("、")
+        : "<span style='color:var(--ink-2);'>（無人填寫）</span>";
+      subjHtml += `<tr><td><strong>${subj}</strong></td><td>${matches.length} 人</td><td>${text}</td></tr>`;
+    });
+    subjHtml += `</table>`;
+    document.getElementById("admin-subject-content").innerHTML = subjHtml;
+
+    if (isDirty) {
+      adminIsDirty = true;
+      document.getElementById("admin-save-status").innerText = `⚠️「${activeAdminTerm}」有尚未儲存的變更`;
+    }
+  };
+
+  function showAdminActionMsg(text, type) {
+    const box = document.getElementById("admin-action-msg");
+    box.innerText = text;
+    box.className = "alert " + (type === "success" ? "alert-success" : "alert-danger");
+    box.classList.remove("hidden");
+  }
+
+  function collectAdminSelectionMap() {
+    const selects = document.querySelectorAll(".admin-final-select");
+    const map = {};
+    selects.forEach(s => { map[s.dataset.role] = s.value; });
+    return map;
+  }
+
+  function collectAdminSelectionList() {
+    const selects = document.querySelectorAll(".admin-final-select");
+    return Array.from(selects).map(s => ({
+      displayRole: s.dataset.role,
+      sourceRole: s.dataset.sourceRole,
+      student: s.value
+    }));
+  }
+
+  window.saveAdminDraft = async function() {
+    const btn = document.getElementById("btn-save-draft");
+    btn.disabled = true;
+    btn.innerText = "儲存中...";
+    try {
+      const res = await apiPost({
+        action: "saveAdminSelections",
+        password: adminPasswordCache,
+        term: activeAdminTerm,
+        selections: collectAdminSelectionMap()
+      });
+      btn.disabled = false;
+      btn.innerText = "💾 儲存目前選擇";
+      if (res.success) {
+        adminIsDirty = false;
+        document.getElementById("admin-save-status").innerText = `「${activeAdminTerm}」上次儲存時間：${res.savedAt}`;
+        showAdminActionMsg(res.message, "success");
+      } else {
+        showAdminActionMsg(res.message, "danger");
+      }
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerText = "💾 儲存目前選擇";
+      showAdminActionMsg("儲存失敗：" + err.message, "danger");
+    }
+  };
+
+  window.exportAdminList = async function() {
+    if (!confirm(`匯出會更新／覆蓋工作表「${activeAdminTerm} 最終當選名單」（包含先前在該工作表手動填寫的備註）。\n\n確定要儲存並匯出嗎？`)) return;
+    const btn = document.getElementById("btn-export-sheet");
+    btn.disabled = true;
+    btn.innerText = "匯出中...";
+    try {
+      const res = await apiPost({
+        action: "exportAdminSelections",
+        password: adminPasswordCache,
+        term: activeAdminTerm,
+        selectionList: collectAdminSelectionList()
+      });
+      btn.disabled = false;
+      btn.innerText = "📤 儲存並匯出至試算表";
+      if (res.success) {
+        adminIsDirty = false;
+        if (res.spreadsheetUrl) {
+          cachedSpreadsheetUrl = res.spreadsheetUrl;
+          renderSpreadsheetLink(cachedSpreadsheetUrl);
+        }
+        document.getElementById("admin-save-status").innerText = `「${activeAdminTerm}」上次儲存時間：${res.savedAt}`;
+        showAdminActionMsg(res.message, "success");
+      } else {
+        showAdminActionMsg(res.message, "danger");
+      }
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerText = "📤 儲存並匯出至試算表";
+      showAdminActionMsg("匯出失敗：" + err.message, "danger");
+    }
+  };
+
+  window.resetAdminSelections = function() {
+    if (!confirm(`確定要清除「${activeAdminTerm}」畫面上所有已選擇的當選人嗎？（按下「儲存」前不會覆蓋已存檔內容）`)) return;
+    document.querySelectorAll(".admin-final-select").forEach(s => { s.value = ""; });
+    updateAdminSelection(true);
+  };
+
+  function showMessage(text, isSuccess) {
+    const msgBox = document.getElementById("message-box");
+    msgBox.innerText = text;
+    msgBox.className = "alert " + (isSuccess ? "alert-info" : "alert-danger");
+    msgBox.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+</script>
+
+</body>
+</html>
